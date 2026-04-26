@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+} */
+
+:root {
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 0, 0, 0;
+  --background-end-rgb: 0, 0, 0;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: rgb(var(--background-start-rgb));
+}
+
+/* Bordure fixe autour de la page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0; /* Prend tout l'écran */
+  border: 12px solid #0f172a; /* Épaisseur et couleur du cadre (slate-900) */
+  pointer-events: none; /* Permet de cliquer sur les éléments en dessous */
+  z-index: 9999; /* Toujours au-dessus */
+}
+
+/* Ajustement pour ne pas coller au cadre */
+main {
+  padding: 24px; /* Espace entre le contenu et votre nouveau cadre */
+}
